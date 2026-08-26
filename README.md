@@ -1,8 +1,8 @@
-# ClockWitness · Alarm Witness for Xiaomi Clock
+# Who Touched My Alarm? · ClockWitness
 
 English | [简体中文](README.zh-CN.md)
 
-ClockWitness is an LSPosed module for the Xiaomi Clock app (`com.android.deskclock` 18.17.0, versionCode 1306001700, HyperOS 4 Beta) that answers one question with hard evidence: **did the alarm actually ring?**
+Who Touched My Alarm? (谁动了我的闹钟, internally *ClockWitness*) is an LSPosed module for the Xiaomi Clock app (`com.android.deskclock` 18.17.0, versionCode 1306001700, HyperOS 4 Beta) that answers one question with hard evidence: **did the alarm actually ring?**
 
 The scenario it solves: you slept through it, and now you can't tell whether **you didn't hear it** — or **it never went off at all**. ClockWitness records the full chain of events for every alarm, from registration to the final second of ringing, so the answer is waiting for you when you wake up.
 
@@ -41,7 +41,8 @@ One extra critical case is captured separately: **fired but never entered the ri
 
 1. **Inside the Clock app** (primary entry): Clock → Settings → Alarm settings — a new item **「闹钟响铃记录」(Alarm ringing records)** appears at the bottom of the list. It opens a native-style history page hosted by the Clock's own `SettingsActivity`, so the theme, status bar and swipe-back transition are indistinguishable from HyperOS. The page is a rounded-card list with refresh / clear / export, and adapts to dark mode automatically. (The module injects the entry into `AlarmSettingsFragment` and takes over the `SettingsActivity` content area.)
 2. **Notification**: after each alarm ends, the Clock posts a silent notification such as「✅ 闹钟已响铃 · 07:00 / delayed 2s · rang 3m12s · dismissed manually · volume 10」; anomalies become「⚠️ ringtone playback failed」or「⚠️ volume is 0」.
-3. **Module launcher icon**: a backup entry showing a synced copy (on some systems the copy may stay empty — this does not affect viewing inside the Clock app).
+
+The module has no launcher icon — there is nothing to configure. Install it, enable it in LSPosed, and all records are viewed inside the Clock app.
 
 Records are written directly into the **Clock app's own internal storage** (`files/clock_witness_records.jsonl`, auto-halved when it exceeds 512 KB) and read/written by the Clock process itself — no cross-app access is involved, so package visibility or autostart restrictions cannot break it. The module app's ContentProvider only serves as a best-effort synced copy.
 
@@ -55,7 +56,7 @@ Records are written directly into the **Clock app's own internal storage** (`fil
 ## Installation
 
 1. Download `ClockWitness-<version>.apk` from [Releases](../../releases).
-2. Install it, then open LSPosed → Modules → enable **闹钟见证 ClockWitness**, and tick **Clock** in its scope (the recommended scope is declared in the manifest and pre-selected automatically).
+2. Install it, then open LSPosed → Modules → enable **谁动了我的闹钟 (Who Touched My Alarm)**, and tick **Clock** in its scope (the recommended scope is declared in the manifest and pre-selected automatically).
 3. Force-stop the Clock app, or reboot the phone, so the hooks take effect.
 4. Set your alarm and sleep. The next morning the answer is in the notification and the history page.
 
@@ -75,7 +76,7 @@ Records are written directly into the **Clock app's own internal storage** (`fil
 | `hook/Recorder.java` | Append-only JSONL recorder inside the Clock process, 512 KB cap, plus the silent result notification |
 | `hook/HistoryUi.java` | The native-style history page (rounded cards, dark mode, refresh/clear/export) |
 | `hook/AlarmInfo.java` / `hook/Json.java` | Alarm snapshot model and a dependency-free JSON writer |
-| `MainActivity.java` / `RecordsProvider.java` | Backup launcher entry and best-effort synced copy via ContentProvider |
+| `MainActivity.java` / `RecordsProvider.java` | Icon-less backup viewer and ContentProvider synced copy (the primary entry lives inside the Clock app) |
 
 Storage lives in the Clock app's own `files/clock_witness_records.jsonl`; the module app never needs cross-app permissions. Every hook is wrapped in its own try/catch — a failed hook logs an error and never breaks the Clock.
 
@@ -87,7 +88,7 @@ Storage lives in the Clock app's own `files/clock_witness_records.jsonl`; the mo
 ## Known limitations
 
 - The history page inherits the Clock app's language — it is currently Chinese only.
-- The launcher-icon copy may stay empty on systems that restrict the ContentProvider; the in-Clock page is always authoritative.
+- No launcher icon; uninstall via system Settings → Apps (or from the LSPosed module list).
 
 ## License
 

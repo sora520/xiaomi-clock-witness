@@ -5,7 +5,7 @@
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
 
     <application
-        android:label="闹钟见证 ClockWitness"
+        android:label="谁动了我的闹钟"
         android:allowBackup="false">
 
         <!-- LSPosed / Xposed 模块声明 -->
@@ -16,14 +16,10 @@
         <meta-data android:name="xposedminversion" android:value="93" />
         <meta-data android:name="xposedscope" android:value="com.android.deskclock" />
 
+        <!-- 备用查看器，保留但无桌面图标：所有记录都在时钟 app 内查看 -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false" />
 
         <!-- 由时钟进程（hook 侧）写入记录；本应用进程负责存储与展示 -->
         <provider

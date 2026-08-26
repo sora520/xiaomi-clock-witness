@@ -1,8 +1,8 @@
-# ClockWitness · 闹钟见证
+# 谁动了我的闹钟 · ClockWitness
 
 [English](README.md) | 简体中文
 
-ClockWitness 是一个给小米时钟（`com.android.deskclock` 18.17.0，版本号 1306001700，HyperOS 4 Beta）加"闹钟到底响没响"记录的 LSPosed 模块，用完整证据链回答一个问题：**闹钟真的响了吗？**
+「谁动了我的闹钟」（ClockWitness）是一个给小米时钟（`com.android.deskclock` 18.17.0，版本号 1306001700，HyperOS 4 Beta）加"闹钟到底响没响"记录的 LSPosed 模块，用完整证据链回答一个问题：**闹钟真的响了吗？**
 
 解决的场景：睡过了，分不清是**自己没听见**，还是**闹钟根本没响**。ClockWitness 记录每次闹钟从登记到响铃最后一秒的完整链路，第二天醒来答案就在手机里。
 
@@ -41,7 +41,8 @@ ClockWitness 是一个给小米时钟（`com.android.deskclock` 18.17.0，版本
 
 1. **时钟 app 内**（主要入口）：时钟 → 设置 → 闹钟设置，列表最下面会多一项 **「闹钟响铃记录」**，点击在时钟内打开原生风格的历史页——复用时钟自己的 `SettingsActivity` 承载，主题/状态栏/侧滑转场动画与 HyperOS 完全一致；页面为圆角卡片列表，支持刷新/清空/导出，深色模式自动适配。（模块往 `AlarmSettingsFragment` 注入入口 + 接管 `SettingsActivity` 内容区）
 2. **通知**：每次响铃结束，时钟会发一条静默通知，如「✅ 闹钟已响铃 · 07:00 / 延迟 2秒 · 响铃 3分12秒 · 手动关闭 · 音量10」；异常时是「⚠️ 铃声播放失败」「⚠️ 音量为 0」。
-3. **模块桌面图标**：备用入口（显示同步副本；部分系统限制可能导致副本为空，不影响时钟内查看）。
+
+模块没有桌面图标——它没有任何需要打开配置的东西，装好后在 LSPosed 里启用即可，所有记录都在时钟 app 内查看。
 
 记录直接写在**时钟应用自己的内部存储**里（`files/clock_witness_records.jsonl`，超 512KB 自动截半），由时钟进程读写——不依赖任何跨应用访问，包可见性/自启动限制都影响不到它；模块应用的 ContentProvider 只作为尽力而为的同步副本。
 
@@ -55,7 +56,7 @@ ClockWitness 是一个给小米时钟（`com.android.deskclock` 18.17.0，版本
 ## 使用步骤
 
 1. 从 [Releases](../../releases) 下载 `ClockWitness-<版本>.apk` 并安装。
-2. 打开 LSPosed → 模块 → 启用 **闹钟见证 ClockWitness**，作用域勾选**时钟**（manifest 已声明推荐 scope，会自动预选）。
+2. 打开 LSPosed → 模块 → 启用 **谁动了我的闹钟**，作用域勾选**时钟**（manifest 已声明推荐 scope，会自动预选）。
 3. 强制停止时钟应用，或重启手机，使 hook 生效。
 4. 正常设闹钟睡觉。第二天醒来，答案就在通知和记录页里。
 
@@ -75,7 +76,7 @@ ClockWitness 是一个给小米时钟（`com.android.deskclock` 18.17.0，版本
 | `hook/Recorder.java` | 时钟进程内的 JSONL 追加记录器（512KB 上限）与静默结果通知 |
 | `hook/HistoryUi.java` | 原生风格历史页（圆角卡片、深色模式、刷新/清空/导出） |
 | `hook/AlarmInfo.java` / `hook/Json.java` | 闹钟快照模型与零依赖 JSON 写入 |
-| `MainActivity.java` / `RecordsProvider.java` | 备用桌面入口与 ContentProvider 尽力同步副本 |
+| `MainActivity.java` / `RecordsProvider.java` | 无桌面图标的备用查看器与 ContentProvider 同步副本（主要入口在时钟 app 内） |
 
 存储位于时钟应用自己的 `files/clock_witness_records.jsonl`，模块应用不需要任何跨应用权限。每个钩子独立 try/catch——单个 hook 失败只记日志，绝不影响时钟运行。
 
@@ -87,7 +88,7 @@ ClockWitness 是一个给小米时钟（`com.android.deskclock` 18.17.0，版本
 ## 已知限制
 
 - 历史页跟随时钟应用语言，目前只有中文。
-- 桌面图标副本在部分受限系统上可能为空；时钟内的记录页始终是权威数据源。
+- 模块无桌面图标，卸载请走 系统设置 → 应用管理（LSPosed 模块列表也可直达）。
 
 ## 许可
 
