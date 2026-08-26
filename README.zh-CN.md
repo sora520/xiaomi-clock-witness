@@ -1,6 +1,6 @@
 # ClockWitness · 闹钟见证
 
-[English](/sora520/xiaomi-clock-witness/blob/main/README.md) | 简体中文
+[English](README.md) | 简体中文
 
 ClockWitness 是一个给小米时钟（`com.android.deskclock` 18.17.0，版本号 1306001700，HyperOS 4 Beta）加"闹钟到底响没响"记录的 LSPosed 模块，用完整证据链回答一个问题：**闹钟真的响了吗？**
 

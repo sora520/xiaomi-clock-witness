@@ -1,6 +1,6 @@
 # ClockWitness · Alarm Witness for Xiaomi Clock
 
-English | [简体中文](/sora520/xiaomi-clock-witness/blob/main/README.zh-CN.md)
+English | [简体中文](README.zh-CN.md)
 
 ClockWitness is an LSPosed module for the Xiaomi Clock app (`com.android.deskclock` 18.17.0, versionCode 1306001700, HyperOS 4 Beta) that answers one question with hard evidence: **did the alarm actually ring?**
 
