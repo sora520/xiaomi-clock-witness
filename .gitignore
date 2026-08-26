@@ -1,0 +1,24 @@
+# ---- 本地开发资料（体积大 / 含小米专有内容，不分发）----
+original-apk/
+decompiled/
+tools/
+agent.md
+
+# ---- 构建产物与本地构建脚本 ----
+module/build-apk.sh
+module/build/
+module/build-codex/
+module/*.apk
+module/*.idsig
+module/build_sources.txt
+module/*.png
+
+# ---- 签名密钥（绝不提交）----
+*.keystore
+*.jks
+*.keystore.b64
+
+# ---- 编辑器 / 系统杂项 ----
+.DS_Store
+Thumbs.db
+*.log
